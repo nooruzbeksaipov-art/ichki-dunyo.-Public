@@ -1,0 +1,87 @@
+# Sveltia CMS. Репозиторий жана сайттын дареги build.js аркылуу Netlify өзгөрмөлөрүнөн жазылат.
+backend:
+  name: github
+  repo: REPO_PLACEHOLDER
+  branch: main
+site_url: SITE_URL_PLACEHOLDER
+display_url: SITE_URL_PLACEHOLDER
+media_folder: assets/uploads
+public_folder: /assets/uploads
+collections:
+  - name: articles
+    label: Макалалар
+    label_singular: Макала
+    folder: content/articles
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{fields.slug}}"
+    summary: "{{title}}"
+    sortable_fields: [title, date, topic]
+    view_groups:
+      - { label: Тема, field: topic }
+    fields:
+      - { label: Аталышы, name: title, widget: string }
+      - { label: "Дарек (жаңы макала үчүн гана; латын кичине тамгалары жана дефис, мисалы uyku-jana-psihika)", name: slug, widget: string, required: false }
+      - label: Тема
+        name: topic
+        widget: select
+        options:
+          - { label: "Стресс жана тынчсыздануу", value: "stress" }
+          - { label: "Мамилелер", value: "rel" }
+          - { label: "Бала психологиясы", value: "child" }
+          - { label: "Өзүн-өзү өнүктүрүү", value: "growth" }
+          - { label: "Миграция жана үй-бүлө", value: "migr" }
+          - { label: "Депрессия", value: "dep" }
+          - { label: "Мектептеги буллинг", value: "bully" }
+          - { label: "Өспүрүмдөр үчүн", value: "teen" }
+          - { label: "Үй-бүлөдөгү салттуу мамилелер", value: "trad" }
+          - { label: "Улгайган ата-эне", value: "elder" }
+          - { label: "Жумуштагы психология", value: "work" }
+          - { label: "Санариптик гигиена", value: "digital" }
+      - { label: "Кыскача мазмуну (Google'да көрүнөт)", name: lead, widget: text }
+      - { label: "«Кыскача» кутусу", name: key, widget: list, required: false, field: { label: Ой, name: item, widget: string } }
+      - { label: Текст, name: body, widget: markdown }
+      - { label: Булактар, name: sources, widget: list, required: false, field: { label: Булак, name: item, widget: string } }
+      - { label: Автор, name: author, widget: string, required: false }
+      - { label: Жарыяланган күнү, name: date, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+      - { label: Жаңыланган күнү, name: updated, widget: datetime, time_format: false, format: "YYYY-MM-DD", required: false }
+      - { label: "Жашыруу (черновик)", name: draft, widget: boolean, default: false, required: false }
+  - name: settings
+    label: Жөндөөлөр
+    files:
+      - name: site
+        label: Сайт
+        file: content/settings/site.json
+        format: json
+        fields:
+          - { label: Сайттын аты, name: name, widget: string }
+          - { label: Башкы беттеги ураан, name: tagline, widget: string }
+          - { label: "Байланыш (почта же телефон)", name: contact, widget: string, required: false }
+          - { label: "Google Search Console коду", name: googleVerification, widget: string, required: false }
+          - { label: "Яндекс Вебмастер коду", name: yandexVerification, widget: string, required: false }
+      - name: faq
+        label: Суроо-жооп
+        file: content/settings/faq.json
+        format: json
+        fields:
+          - { label: Суроолор, name: items, widget: list, fields: [ { label: Суроо, name: q, widget: string }, { label: Жооп, name: a, widget: text } ] }
+      - name: myths
+        label: Мифтер
+        file: content/settings/myths.json
+        format: json
+        fields:
+          - { label: Мифтер, name: items, widget: list, fields: [ { label: Миф, name: myth, widget: string }, { label: Факт, name: fact, widget: text } ] }
+      - name: glossary
+        label: Сөздүк
+        file: content/settings/glossary.json
+        format: json
+        fields:
+          - { label: Терминдер, name: items, widget: list, fields: [ { label: Термин, name: term, widget: string }, { label: Түшүндүрмө, name: def, widget: text } ] }
+      - name: topics
+        label: Темалар
+        file: content/settings/topics.json
+        format: json
+        fields:
+          - { label: Темалар, name: items, widget: list, fields: [ { label: "ID (латынча, өзгөртпөңүз)", name: id, widget: string }, { label: Аты, name: name, widget: string }, { label: Кыска аты, name: short, widget: string }, { label: Түсү, name: color, widget: string }, { label: Сүрөттөмө, name: desc, widget: text } ] }
