@@ -189,5 +189,5 @@ const cp=(a,b)=>fs.cpSync(path.join(R,a),path.join(OUT,b),{recursive:true});
 cp('assets','assets');cp('admin','admin');
 // CMS конфигурациясы: репозиторий Netlify'дан автоматтык алынат
 const cfgPath=path.join(OUT,'admin/config.yml');
-fs.writeFileSync(cfgPath,fs.readFileSync(cfgPath,'utf8').replace('REPO_PLACEHOLDER',REPO||'GITHUB_USER/REPO').replace('SITE_URL_PLACEHOLDER',BASE));
+fs.writeFileSync(cfgPath,fs.readFileSync(cfgPath,'utf8').replace('REPO_PLACEHOLDER',REPO||'GITHUB_USER/REPO').replaceAll('SITE_URL_PLACEHOLDER',BASE));
 console.log(`Даяр: ${ARTS.length} макала, ${files.length} барак → dist/ (${BASE})${REPO?'':' — REPOSITORY_URL жок, admin/config.yml ичиндеги репо колго жазылышы керек'}`);
