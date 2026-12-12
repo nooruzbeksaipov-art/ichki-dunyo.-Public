@@ -67,7 +67,11 @@ ${noindex?'<meta name="robots" content="noindex">':''}
 <meta property="og:image" content="${BASE}/assets/og.png">
 ${SITE.googleVerification?`<meta name="google-site-verification" content="${esc(SITE.googleVerification)}">`:''}
 ${SITE.yandexVerification?`<meta name="yandex-verification" content="${esc(SITE.yandexVerification)}">`:''}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
@@ -107,7 +111,7 @@ function emit(p,html,prio){const dir=path.join(OUT,p);fs.mkdirSync(dir,{recursiv
 // Башкы бет
 const popular=[findT('Тез тынчтануу'),findT('Истерика'),findT('Ата-эне чет өлкөдө'),findT('Депрессия:'),findT('Кийинкиге калтыруу')].filter(Boolean);
 emit('/',page({title:'',path:'/',desc:`${SITE.tagline}. Стресс, мамилелер, бала тарбиясы, депрессия, миграция жана өзүн-өзү өнүктүрүү боюнча ${ARTS.length} макала.`,
- ld:{'@context':'https://schema.org','@type':'WebSite',name:NAME,url:BASE+'/',inLanguage:'ky',potentialAction:{'@type':'SearchAction',target:BASE+'/izdoo/?q={q}','query-input':'required name=q'}},
+ ld:{'@context':'https://schema.org','@type':'WebSite',name:NAME,alternateName:['Ички дүйнө — психология кыргызча','Ichki duino'],url:BASE+'/',inLanguage:'ky',potentialAction:{'@type':'SearchAction',target:BASE+'/izdoo/?q={q}','query-input':'required name=q'}},
  hero:`<div class="hero"><div><h1>${esc(SITE.tagline)}</h1><p>Стресс, мамилелер, бала тарбиясы, депрессия, миграция жана өзүн-өзү өнүктүрүү боюнча ${ARTS.length} макала. Ар бири илимий изилдөөлөргө таянат жана бүгүн эле колдоно турган кеңештерди берет.</p>${SRCH}</div>${HERO_SVG}</div>`,
  body:`<section id="temalar"><h2>Темалар</h2>${topicCards()}</section>
  <section style="padding-top:0"><div class="quick"><a href="/konugular/"><b>Көнүгүүлөр</b>Дем алуу таймери, «5-4-3-2-1» ыкмасы жана башка тез тынчтануу куралдары.</a><a href="/mifter/"><b>Мифтер жана фактылар</b>«Мээнин 10%ы», «21 күн», «ачууну чыгарып салуу» — илим эмне дейт?</a><a href="/suroo-joop/"><b>Суроо-жооп</b>Психологго баруу уят эмеспи? Онлайн психолог натыйжалуубу? Көп берилүүчү суроолор.</a></div></section>
@@ -187,6 +191,8 @@ fs.writeFileSync(path.join(OUT,'robots.txt'),`User-agent: *\nAllow: /\nDisallow:
 // assets жана admin көчүрүү
 const cp=(a,b)=>fs.cpSync(path.join(R,a),path.join(OUT,b),{recursive:true});
 cp('assets','assets');cp('admin','admin');
+fs.copyFileSync(path.join(R,'assets/favicon.ico'),path.join(OUT,'favicon.ico'));
+fs.writeFileSync(path.join(OUT,'site.webmanifest'),JSON.stringify({name:NAME,short_name:NAME,lang:'ky',start_url:'/',display:'standalone',background_color:'#ffffff',theme_color:'#1e3a8a',icons:[{src:'/assets/icon-192.png',sizes:'192x192',type:'image/png'},{src:'/assets/icon-512.png',sizes:'512x512',type:'image/png'}]}));
 // CMS конфигурациясы: репозиторий Netlify'дан автоматтык алынат
 const cfgPath=path.join(OUT,'admin/config.yml');
 fs.writeFileSync(cfgPath,fs.readFileSync(cfgPath,'utf8').replace('REPO_PLACEHOLDER',REPO||'GITHUB_USER/REPO').replaceAll('SITE_URL_PLACEHOLDER',BASE));
